@@ -15,6 +15,6 @@ public sealed class OverlayWindow : Window {
 public sealed class EdgeVisual : FrameworkElement {
  public double Alpha{get;set;}=.18; public double Fade{get;set;}=.55;
  protected override void OnRender(DrawingContext dc){double w=ActualWidth,h=ActualHeight;if(w<=0||h<=0)return;double x=w*Fade*.5,y=h*Fade*.5;Band(dc,new Rect(0,0,w,y),90);Band(dc,new Rect(0,h-y,w,y),270);Side(dc,new Rect(0,0,x,h),0);Side(dc,new Rect(w-x,0,x,h),180);}
- void Band(DrawingContext dc,Rect r,double angle){var b=new LinearGradientBrush(System.Windows.Media.Color.FromArgb((byte)(Alpha*255),0,0,0),Color.FromArgb(0,0,0,0),angle);dc.DrawRectangle(b,null,r);}
- void Side(DrawingContext dc,Rect r,double angle){var b=new LinearGradientBrush(Color.FromArgb((byte)(Alpha*255),0,0,0),Color.FromArgb(0,0,0,0),angle);dc.DrawRectangle(b,null,r);}
+ void Band(DrawingContext dc,Rect r,double angle){var b=new LinearGradientBrush(System.Windows.Media.Color.FromArgb((byte)(Alpha*255),0,0,0),System.Windows.Media.Color.FromArgb(0,0,0,0),angle);dc.DrawRectangle(b,null,r);}
+ void Side(DrawingContext dc,Rect r,double angle){var b=new LinearGradientBrush(System.Windows.Media.Color.FromArgb((byte)(Alpha*255),0,0,0),System.Windows.Media.Color.FromArgb(0,0,0,0),angle);dc.DrawRectangle(b,null,r);}
 }
